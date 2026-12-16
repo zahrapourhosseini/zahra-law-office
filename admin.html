@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101f2a">
+  <title>پنل مدیریت | زهرا پورحسینی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/admin.css">
+</head>
+<body>
+  <div class="admin-shell">
+    <aside class="sidebar">
+      <a href="index.html" class="admin-brand"><span class="brand-symbol">ز</span><span><b>دفتر وکالت</b><small>مدیریت وب‌سایت</small></span></a>
+      <div class="side-label">مدیریت محتوا</div>
+      <nav class="side-nav" id="sideNav">
+        <button class="active" data-tab="overview"><span>▦</span> نمای کلی</button>
+        <button data-tab="profile"><span>◉</span> معرفی وکیل</button>
+        <button data-tab="services"><span>⚖</span> خدمات حقوقی</button>
+        <button data-tab="documents"><span>▤</span> مدارک و فایل‌ها</button>
+        <button data-tab="price"><span>◇</span> هزینه مشاوره</button>
+        <button data-tab="requests"><span>✉</span> درخواست‌ها <i id="requestBadge">0</i></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="secure-dot"></div><span>مدیریت محتوا</span><small>نسخه آغازین</small><a href="index.html">مشاهده وب‌سایت ↗</a></div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="topbar"><div><span class="crumb">وب‌سایت / مدیریت</span><h1 id="pageTitle">نمای کلی</h1></div><div class="top-actions"><span class="status-pill" id="connectionStatus"><i></i> در حال بررسی…</span><a class="view-site" href="index.html" target="_blank" rel="noopener">مشاهده سایت ↗</a><button class="avatar-mini" id="logoutBtn" hidden>خروج</button></div></header>
+
+      <section class="notice notice-warn" id="previewNotice"><span>!</span><div><b>حالت پیش‌نمایش محلی</b><p>تا وقتی اتصال امن آنلاین تنظیم نشده، تغییرات فقط در حافظه همین مرورگر ذخیره می‌شوند. برای انتشار عمومی، از دکمه خروجی JSON فایل site-content.json بگیرید و آن را در مخزن سایت جایگزین کنید. این حالت رمز عبور یا امنیت مدیریتی واقعی ندارد.</p></div></section>
+      <section class="notice notice-info" id="setupNotice" hidden><span>i</span><div><b>اتصال پنل آنلاین هنوز کامل نشده است</b><p>پس از ساخت پروژه Supabase، فایل <code>assets/config.js</code> را با Project URL و کلید عمومی anon پر کنید و دستورهای فایل <code>supabase/schema.sql</code> را اجرا کنید. کلید محرمانه service_role را هرگز در سایت قرار ندهید.</p></div></section>
+
+      <section class="login-card" id="loginCard" hidden>
+        <div class="login-art"><div class="login-seal">§</div><small>PRIVATE ADMIN ACCESS</small><h2>مدیریت امن<br><em>دفتر وکالت</em></h2><p>برای ورود از حساب مدیریتی تأییدشده استفاده کنید.</p></div>
+        <form id="loginForm" class="login-form"><h3>ورود مدیر</h3><label>ایمیل<input type="email" name="email" autocomplete="username" required placeholder="ایمیل مدیر"></label><label>رمز عبور<input type="password" name="password" autocomplete="current-password" required placeholder="رمز عبور"></label><button class="primary-btn" type="submit">ورود به پنل <span>←</span></button><p id="loginMessage" aria-live="polite"></p></form>
+      </section>
+
+      <div class="dashboard" id="dashboard">
+        <section class="tab-panel active" data-panel="overview">
+          <div class="welcome-row"><div><span class="eyebrow-admin">خوش آمدید</span><h2>پنل محتوای وب‌سایت</h2><p>اطلاعات عمومی و مورد تأیید وکیل را از این قسمت مدیریت کنید.</p></div><div class="welcome-emblem">§</div></div>
+          <div class="stats-grid">
+            <article class="stat-card"><span class="stat-icon">⚖</span><small>خدمات ثبت‌شده</small><strong id="statServices">۳</strong><em>قابل ویرایش</em></article>
+            <article class="stat-card"><span class="stat-icon">▤</span><small>مدارک منتشرشده</small><strong id="statDocuments">۰</strong><em>فقط مدارک عمومی</em></article>
+            <article class="stat-card"><span class="stat-icon">✉</span><small>درخواست‌های مشاوره</small><strong id="statRequests">۰</strong><em>ثبت‌شده در سامانه</em></article>
+            <article class="stat-card stat-dark"><span class="stat-icon">◷</span><small>سابقه کاری</small><strong id="statExperience">۵ سال</strong><em>قابل ویرایش</em></article>
+          </div>
+          <div class="overview-grid"><div class="panel-card"><div class="panel-title"><div><small>QUICK ACTIONS</small><h3>دسترسی سریع</h3></div><span>⌘</span></div><div class="quick-actions"><button data-goto="profile"><span>◉</span><b>ویرایش معرفی وکیل</b><i>←</i></button><button data-goto="services"><span>⚖</span><b>مدیریت خدمات</b><i>←</i></button><button data-goto="documents"><span>▤</span><b>بارگذاری مدرک</b><i>←</i></button><button data-goto="price"><span>◇</span><b>تغییر هزینه مشاوره</b><i>←</i></button></div></div><div class="panel-card checklist-card"><div class="panel-title"><div><small>BEFORE PUBLISHING</small><h3>پیش از انتشار</h3></div><span>✓</span></div><p>این موارد را با وکیل بررسی کنید:</p><ul><li>تأیید تصویر وکیل و اطلاعات تماس</li><li>تأیید عنوان حرفه‌ای و سابقه اعلام‌شده</li><li>تأیید حوزه‌های خدمات و متن معرفی</li><li>تأیید مدارک مجاز برای انتشار عمومی</li><li>تعیین هزینه و شیوه مشاوره</li></ul></div></div>
+        </section>
+
+        <section class="tab-panel" data-panel="profile">
+          <div class="panel-intro"><span class="eyebrow-admin">01 / PROFILE</span><h2>معرفی و اطلاعات وکیل</h2><p>اطلاعاتی را وارد کنید که انتشار عمومی آن‌ها مورد تأیید صاحب وب‌سایت است.</p></div>
+          <form id="profileForm" class="editor-card">
+            <div class="form-section-title"><b>اطلاعات اصلی</b><small>نمایش در صفحه اصلی</small></div>
+            <div class="fields-grid"><label>نام و نام خانوادگی<input name="lawyerName" required></label><label>عنوان حرفه‌ای<input name="lawyerTitle" required></label><label>سابقه کاری (متن نمایشی)<input name="experience" placeholder="۵ سال"></label><label>شماره تماس عمومی<input name="phone" inputmode="tel" required></label><label class="field-wide">شهر یا نشانی عمومی (اختیاری)<input name="city" placeholder="در صورت تمایل"></label></div>
+            <div class="form-section-title"><b>متن معرفی</b><small>بدون ادعای نتیجه تضمینی</small></div>
+            <label>تیتر اصلی صفحه<input name="heroTitle" required></label>
+            <label>متن کوتاه صفحه اصلی<textarea name="heroText" rows="3"></textarea></label>
+            <label>متن کوتاه درباره وکیل<textarea name="aboutLead" rows="2"></textarea></label>
+            <label>معرفی کامل<textarea name="aboutBody" rows="5"></textarea></label>
+            <div class="form-section-title"><b>تصویر وکیل</b><small>عکس واقعی و تأییدشده</small></div>
+            <div class="upload-row"><div class="photo-preview" id="photoPreview">ز پ</div><div class="upload-control"><label class="upload-btn" for="photoFile">انتخاب تصویر</label><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp" hidden><small>JPG / PNG / WebP · حداکثر ۳ مگابایت در حالت محلی</small><button type="button" class="text-danger" id="removePhoto">حذف تصویر</button></div></div>
+            <div class="form-actions"><button class="primary-btn" type="submit">ذخیره اطلاعات <span>←</span></button><span class="save-message" id="profileMessage"></span></div>
+          </form>
+        </section>
+
+        <section class="tab-panel" data-panel="services">
+          <div class="panel-intro"><span class="eyebrow-admin">02 / SERVICES</span><h2>مدیریت خدمات حقوقی</h2><p>فقط حوزه‌هایی را نمایش دهید که وکیل واقعاً در آن‌ها فعالیت دارد.</p></div>
+          <div class="editor-card"><div class="form-section-title"><b>خدمات فعلی</b><small id="serviceCount">۳ خدمت</small></div><div id="serviceEditorList" class="service-editor-list"></div><div class="add-service"><b>افزودن خدمت جدید</b><label>عنوان خدمت<input id="newServiceTitle" maxlength="70" placeholder="عنوان خدمت"></label><label>توضیح کوتاه<textarea id="newServiceDescription" rows="2" maxlength="240" placeholder="توضیح کوتاه و دقیق"></textarea></label><button class="secondary-btn" id="addServiceBtn" type="button">＋ افزودن خدمت</button></div><div class="form-actions"><button class="primary-btn" id="saveServicesBtn" type="button">ذخیره خدمات <span>←</span></button><span class="save-message" id="servicesMessage"></span></div></div>
+        </section>
+
+        <section class="tab-panel" data-panel="documents">
+          <div class="panel-intro"><span class="eyebrow-admin">03 / DOCUMENTS</span><h2>مدارک و فایل‌های عمومی</h2><p>فقط مدارک حرفه‌ای و مجاز برای انتشار عمومی را بارگذاری کنید؛ هرگز پرونده یا مدارک محرمانه مراجعان را در این بخش قرار ندهید.</p></div>
+          <div class="editor-card"><div class="form-section-title"><b>بارگذاری مدرک</b><small>PDF یا تصویر</small></div><form id="documentForm"><label>عنوان مدرک<input name="title" required maxlength="90" placeholder="مثلاً معرفی‌نامه حرفه‌ای"></label><label>توضیح کوتاه<input name="description" maxlength="140" placeholder="توضیحی برای بازدیدکنندگان"></label><label class="file-drop" for="documentFile"><span>⇧</span><b>برای انتخاب فایل کلیک کنید</b><small>PDF، JPG، PNG یا WebP · حداکثر ۲ مگابایت در حالت محلی</small><em id="selectedFileName">فایلی انتخاب نشده است</em></label><input id="documentFile" type="file" accept="application/pdf,image/jpeg,image/png,image/webp" hidden><button class="secondary-btn" type="submit">＋ بارگذاری مدرک</button><p class="save-message" id="documentMessage"></p></form><div class="form-section-title existing-doc-title"><b>فایل‌های منتشرشده</b><small id="documentCount">۰ فایل</small></div><div id="documentEditorList" class="document-editor-list"></div></div>
+        </section>
+
+        <section class="tab-panel" data-panel="price">
+          <div class="panel-intro"><span class="eyebrow-admin">04 / CONSULTATION FEE</span><h2>تنظیم هزینه مشاوره</h2><p>تعرفه را پیش از انتشار با وکیل هماهنگ کنید و شرایط جلسه را روشن بنویسید.</p></div>
+          <form id="priceForm" class="editor-card price-editor"><div class="price-preview"><small>تعرفه قابل نمایش در سایت</small><strong id="pricePreviewValue">تماس بگیرید</strong><span>هزینه مشاوره</span></div><label>مبلغ یا عبارت تعرفه<input name="consultationPrice" placeholder="مثلاً ۵۰۰٬۰۰۰ تومان یا تماس بگیرید"></label><label>توضیحات هزینه و شیوه مشاوره<textarea name="consultationNote" rows="4" placeholder="مثلاً مدت زمان، تلفنی یا حضوری بودن و شرایط هماهنگی"></textarea></label><div class="form-actions"><button class="primary-btn" type="submit">ذخیره تعرفه <span>←</span></button><span id="priceMessage" class="save-message"></span></div></form>
+        </section>
+
+        <section class="tab-panel" data-panel="requests">
+          <div class="panel-intro"><span class="eyebrow-admin">05 / APPOINTMENTS</span><h2>درخواست‌های مشاوره</h2><p>اطلاعات تماس مراجعان محرمانه است. فقط افراد مجاز باید به این بخش دسترسی داشته باشند.</p></div>
+          <div class="editor-card"><div class="request-toolbar"><b>درخواست‌های ثبت‌شده</b><button class="secondary-btn" id="refreshRequests" type="button">↻ تازه‌سازی</button></div><div id="requestsList" class="requests-list"><div class="empty-state">برای مشاهده درخواست‌های آنلاین، اتصال امن پایگاه داده را فعال کنید.</div></div></div>
+        </section>
+      </div>
+
+      <footer class="admin-footer"><span>پنل مدیریت وب‌سایت زهرا پورحسینی</span><div><button id="exportDataBtn" type="button">خروجی پشتیبان JSON ↓</button><label for="importDataFile">بازیابی JSON ↑</label><input type="file" id="importDataFile" accept="application/json" hidden></div></footer>
+    </main>
+  </div>
+  <div class="admin-toast" id="adminToast" role="status" aria-live="polite"></div>
+  <script type="module" src="assets/admin.js"></script>
+</body>
+</html>
