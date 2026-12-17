@@ -1,0 +1,10 @@
+.xp{max-width:1100px;margin:auto;padding:48px 16px;direction:rtl}
+.xp-grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.xp-card{border:1px solid #8884;border-radius:12px;overflow:hidden;background:#8881}
+.xp-card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.xp-card div{padding:14px}
+.xp button,.xp-dlg button,.xp input,.xp textarea,.xp select{font:inherit;padding:10px 14px;border:1px solid #8886;border-radius:8px}
+.xp form{display:grid;gap:10px}
+.xp-dlg{direction:rtl;width:min(760px,94vw);max-height:90vh;border:0;border-radius:12px;padding:20px;line-height:2}
+.xp-dlg img{max-width:100%;border-radius:8px;margin:6px 0}
+.xp-body{white-space:pre-wrap}

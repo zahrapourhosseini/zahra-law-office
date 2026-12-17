@@ -1,5 +1,5 @@
 export const DEFAULT_DATA = {
-  lawyerName: "زهرا پورحسینی",
+  lawyerName: "زهرا پورحسین",
   lawyerTitle: "وکیل پایه یک دادگستری",
   experience: "۵ سال",
   phone: "09148661251",
