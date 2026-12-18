@@ -1,21 +1,20 @@
-import { SUPABASE_URL, SUPABASE_ANON_KEY } from './config.js';
-import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm';
+import { SUPABASE_URL as U, SUPABASE_ANON_KEY as K } from './config.js';
 const root = document.querySelector('#experiences .xp-grid');
-const el = (tag, text, cls) => Object.assign(document.createElement(tag), { textContent: text || '', className: cls || '' });
+const el = (t, x, c) => Object.assign(document.createElement(t), { textContent: x || '', className: c || '' });
 const img = (src, alt) => Object.assign(document.createElement('img'), { src, alt, loading: 'lazy' });
 function open(x) {
-  const d = el('dialog', '', 'xp-dlg'), close = el('button', 'بستن');
-  close.onclick = () => d.close();
-  d.onclose = () => d.remove();
-  d.append(close, el('h2', x.title), el('small', x.category));
+  const d = el('dialog', '', 'xp-dlg'), b = el('button', 'بستن');
+  b.onclick = () => d.close(); d.onclose = () => d.remove();
+  d.append(b, el('h2', x.title), el('small', x.category));
   if (x.cover_url) d.append(img(x.cover_url, x.title));
   d.append(el('p', x.body, 'xp-body'), ...(x.gallery || []).map(g => img(g.url, x.title)));
   document.body.append(d); d.showModal();
 }
 try {
-  const db = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-  const { data, error } = await db.from('law_experiences').select('*').eq('status', 'published').order('published_at', { ascending: false });
-  if (error) throw error;
+  if (!U || !K) throw new Error('تنظیمات اتصال خالی است');
+  const r = await fetch(`${U}/rest/v1/law_experiences?select=*&status=eq.published&order=published_at.desc`, { headers: { apikey: K } });
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  const data = await r.json();
   root.replaceChildren(...data.map(x => {
     const card = el('article', '', 'xp-card'), box = el('div'), more = el('button', 'خواندن کامل');
     more.onclick = () => open(x);
@@ -24,4 +23,4 @@ try {
     card.append(box); return card;
   }));
   if (!data.length) root.textContent = 'هنوز تجربه‌ای منتشر نشده است.';
-} catch (e) { console.error(e); root.textContent = 'دریافت تجربه‌ها ممکن نشد.'; }
+} catch (e) { console.error(e); root.textContent = 'دریافت تجربه‌ها ممکن نشد: ' + e.message; }
