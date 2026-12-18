@@ -46,7 +46,7 @@ function setModeStatus(online) {
 function showTab(tab) {
   document.querySelectorAll(".side-nav button").forEach((button) => button.classList.toggle("active", button.dataset.tab === tab));
   document.querySelectorAll(".tab-panel").forEach((panel) => panel.classList.toggle("active", panel.dataset.panel === tab));
-  const titles = { overview: "نمای کلی", profile: "معرفی وکیل", services: "خدمات حقوقی", documents: "مدارک و فایل‌ها", price: "هزینه مشاوره", requests: "درخواست‌های مشاوره" };
+  const titles = { experiences: "تجربه‌های وکالت", chat: "پیام‌ها و گفت‌وگو", overview: "نمای کلی", profile: "معرفی وکیل", services: "خدمات حقوقی", documents: "مدارک و فایل‌ها", price: "هزینه مشاوره", requests: "درخواست‌های مشاوره" };
   $("#pageTitle").textContent = titles[tab] || "مدیریت";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -372,6 +372,7 @@ async function init() {
   try {
     const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");
     supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    window.zSupabase = supabase;
     const { data: sessionData } = await supabase.auth.getSession();
     if (sessionData.session) {
       if (await isAuthorized(sessionData.session.user)) {

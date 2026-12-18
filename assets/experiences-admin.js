@@ -1,9 +1,13 @@
 import { SUPABASE_URL as U, SUPABASE_ANON_KEY as K } from './config.js';
 const $ = id => document.getElementById(id), form = $('edit'), f = form.elements;
 const say = t => { $('msg').textContent = t; };
+const EMB = window.parent !== window && !!parent.zSupabase;
+if (EMB) document.body.classList.add('embed');
+async function embedTok() { if (!EMB) return false; tok = (await parent.zSupabase.auth.getSession()).data.session?.access_token || null; return !!tok; }
 const SK = 'xp_session'; let tok = null, current = null;
 const ses = () => { try { return JSON.parse(localStorage.getItem(SK)); } catch { return null; } };
 async function api(path, o = {}) {
+  if (EMB) await embedTok();
   const r = await fetch(U + path, { ...o, headers: { apikey: K, ...(tok ? { Authorization: 'Bearer ' + tok } : {}), ...o.headers } });
   const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch {}
   if (!r.ok) throw new Error(j?.message || j?.msg || j?.error_description || j?.error || 'HTTP ' + r.status);
@@ -15,6 +19,7 @@ async function auth(grant, body) {
   s.expires_at = Date.now() + s.expires_in * 1000 - 60000; localStorage.setItem(SK, JSON.stringify(s)); tok = s.access_token;
 }
 async function restore() {
+  if (EMB) return embedTok();
   const s = ses(); if (!s) return false;
   if (Date.now() < s.expires_at) { tok = s.access_token; return true; }
   try { await auth('refresh_token', { refresh_token: s.refresh_token }); return true; } catch { localStorage.removeItem(SK); return false; }
